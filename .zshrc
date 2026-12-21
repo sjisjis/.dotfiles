@@ -37,6 +37,7 @@ esac
 alias grep="grep --color=auto"
 alias vi='nvim'
 alias tf="aws-vault exec ${AWS_PROFILE} -- terraform"
+alias tfg="terraform"
 alias sz="source ~/.zshrc"
 
 function awsp() {
@@ -96,3 +97,8 @@ eval "$(sheldon source)"
 
 # Kiro CLI post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=($HOME/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
